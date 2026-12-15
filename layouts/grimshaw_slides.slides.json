@@ -1,0 +1,82 @@
+{
+  "type": "slides",
+  "data": {
+    "cells": [
+      {
+        "type": "skip"
+      },
+      {
+        "type": "skip"
+      },
+      {
+        "type": "skip"
+      },
+      {
+        "type": "slide",
+        "speakerNotes": "~0:20 (0:20). Introduce the paper: Grimshaw 1993, Technometrics. One question: how to compute the GPD maximum likelihood estimate reliably."
+      },
+      {
+        "type": "slide",
+        "speakerNotes": "~0:50 (1:10). Peaks-over-threshold: excesses over a high threshold are GPD (Pickands). Point out the sign convention k = -xi. Three regimes on the plot. MLE preferred (efficient for k<1/2) but needs numerics. Motivating example: nylon fibres, only strengths above a secret testing threshold are observed."
+      },
+      {
+        "type": "slide",
+        "speakerNotes": "~0:50 (2:00). Three difficulties: support depends on parameters (white region), likelihood unbounded for k>1 so impose k<=1 with boundary value at k=1, and the MLE may not exist. A plain 2-D Newton can leave the domain or diverge."
+      },
+      {
+        "type": "skip"
+      },
+      {
+        "type": "slide",
+        "speakerNotes": "~1:15 (3:15). Let the animation run once. Each orange dashed line is one value of theta = k/alpha. On each line the maximum is explicit: k_hat(theta). The dot slides along the green ridge; on the right we trace its height = profile likelihood. The star / top of the curve is the MLE. Mention: the profile blows up to +infinity extremely close to 1/X(n) -> must not maximise blindly."
+      },
+      {
+        "type": "slide",
+        "speakerNotes": "~0:55 (4:10). dL/dtheta = 0 iff h(theta) = 0. Theorem: h<0 left of theta_L and -> -inf at 1/X(n) => all roots in a known bracket. h(0)=h'(0)=0, sign of h''(0) gives the parity of the number of roots per side. h' explicit => Newton. Green = local max, orange = local min."
+      },
+      {
+        "type": "slide",
+        "speakerNotes": "~0:45 (4:55). Walk through the steps quickly: bounds, sign of h''(0), bounded Newton (rtsafe) or Newton + bisection, candidates, compare with boundary. Key message: every search is confined to a known interval."
+      },
+      {
+        "type": "slide",
+        "speakerNotes": "~1:00 (5:55). Animation: h''(0)<0 here. Left: Newton from theta_L is clipped and slides to -eps => no zero on the negative side. Right: Newton from theta_U finds theta_3 next to the singularity (local min, k>1). h'(theta_3)<0 => bisection on (eps, theta_3) gives theta_4 = 0.4158 => the MLE."
+      },
+      {
+        "type": "slide",
+        "speakerNotes": "~0:40 (6:35). All numbers of the paper are reproduced to 6 decimals. CI for k contains 0, upper endpoint very uncertain with n = 15."
+      },
+      {
+        "type": "skip"
+      },
+      {
+        "type": "slide",
+        "speakerNotes": "~1:00 (7:35). Simulated GPD data, 200 samples per point. Left: for k>0 and n<25 the MLE often does not exist (Hosking-Wallis); the algorithm reports it, scipy silently returns a number. Middle: RMSE approaches the asymptotic rate slowly. Right: Wald CIs under-cover until n is large."
+      },
+      {
+        "type": "slide",
+        "speakerNotes": "~1:00 (8:35). Different dataset: River Nidd peaks over 65 m3/s, 35 years. Stability plot: k_hat changes sign with the threshold -> GPD only fits above ~100. At u = 110 the 100-year flood with its delta-method CI. Estimation is easy, threshold choice drives the answer."
+      },
+      {
+        "type": "slide",
+        "speakerNotes": "~0:25 (9:00). Strengths: provable brackets, diagnoses boundary / non-existence, cheap."
+      },
+      {
+        "type": "fragment",
+        "speakerNotes": "~0:30 (9:30). Limitations: parity of the root count is empirical; literal Newton from theta_L overshoots (we needed the bisection safeguard); asymptotics need k<1/2 and large n; threshold choice and declustering not addressed."
+      },
+      {
+        "type": "slide",
+        "speakerNotes": "~0:25 (9:55). Wrap up and open for questions."
+      },
+      {
+        "type": "sub-slide",
+        "speakerNotes": "Backup for questions: derivation of the explicit k_hat(theta) and the sign relation dL/dtheta = -c h."
+      }
+    ],
+    "deck": {
+      "transition": "slide",
+      "verticalAlign": "center"
+    }
+  }
+}
