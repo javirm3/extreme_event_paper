@@ -1,6 +1,7 @@
 # /// script
 # requires-python = ">=3.11"
 # dependencies = [
+#     "altair==6.4.0",
 #     "marimo",
 #     "matplotlib",
 #     "numpy",
@@ -12,7 +13,10 @@
 import marimo
 
 __generated_with = "0.26.1"
-app = marimo.App(width="medium")
+app = marimo.App(
+    width="medium",
+    layout_file="layouts/grimshaw_gpd_mle.slides.json",
+)
 
 
 @app.cell
@@ -24,9 +28,12 @@ def _():
     from scipy.optimize import brentq
     from scipy.stats import genpareto, norm
 
-    # Reference categorical palette (slots 1-3) + neutral ink for raw data
-    C1, C2, C3 = "#257de0", "#f47230", "#00b894"
-    INK, MUTED = "#191919", "#8a8a8a"
+    from matplotlib.colors import LinearSegmentedColormap
+
+    # Palette matched to the beamer template (granate), validated for colour-blind separation
+    C1, C2, C3 = "#9E2A4F", "#2F78B8", "#D08C24"
+    INK, MUTED = "#1A1A1A", "#8a8a8a"
+    CMAP = LinearSegmentedColormap.from_list("granate", ["#F8F2EE", "#C98A9C", "#7B1E3C"])
     plt.rcParams.update(
         {
             "figure.dpi": 110,
@@ -41,7 +48,7 @@ def _():
             "legend.frameon": False,
         }
     )
-    return C1, C2, C3, INK, MUTED, brentq, genpareto, mo, norm, np, pd, plt
+    return C1, C2, C3, CMAP, INK, MUTED, genpareto, mo, norm, np, pd, plt
 
 
 @app.cell(hide_code=True)
@@ -69,7 +76,6 @@ def _(mo):
     4. checks the algorithm in a **simulation study** (when does the MLE exist? are the asymptotic CIs any good?);
     5. applies it to a dataset other than the paper's: **River Nidd peak flows** (Yorkshire, 1934–1969).
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -102,7 +108,6 @@ def _(mo):
 
     Move the sliders to see the three regimes.
     """)
-    return
 
 
 @app.cell
@@ -153,7 +158,6 @@ def _(mo):
     kernel estimate with bandwidth 0.18 and a boundary correction (here: reflection at 0, which is a simpler
     correction than Gasser–Müller's boundary kernels).
     """)
-    return
 
 
 @app.cell
@@ -197,7 +201,6 @@ def _(C1, INK, X, kde_epanechnikov, mo, np, plt):
     """)],
         align="center",
     )
-    return
 
 
 @app.cell(hide_code=True)
@@ -222,7 +225,6 @@ def _(mo):
     So the MLE is searched on $\mathcal A=\{k<0,\alpha>0\}\cup\{0<k\le1,\ \alpha/k>X_{(n)}\}$.
     The figure below shows the surface for Table 1. White area: outside the support.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -249,7 +251,6 @@ def _(mo):
     Drag the slider: the dashed line is the set $\{k/\alpha=\theta\}$, the dot is its best point $(\hat k(\theta),\hat\alpha(\theta))$,
     and on the right its height is the profile $L(\theta)$.
     """)
-    return
 
 
 @app.cell
@@ -302,7 +303,20 @@ def _(np):
 
 
 @app.cell
-def _(C1, C2, C3, INK, MUTED, X, gpd_loglik, k_hat, np, plt, profile_loglik, theta_slider):
+def _(
+    C2,
+    C3,
+    CMAP,
+    INK,
+    MUTED,
+    X,
+    gpd_loglik,
+    k_hat,
+    np,
+    plt,
+    profile_loglik,
+    theta_slider,
+):
     kg = np.linspace(-1.2, 1.15, 400)
     ag = np.linspace(0.02, 1.6, 400)
     KK, AA = np.meshgrid(kg, ag)
@@ -316,7 +330,7 @@ def _(C1, C2, C3, INK, MUTED, X, gpd_loglik, k_hat, np, plt, profile_loglik, the
     fig_ridge, (axc, axp) = plt.subplots(1, 2, figsize=(11, 4.2))
     cs = axc.contourf(KK, AA, np.where(np.isfinite(LL), LL, np.nan),
                       levels=L_top + 0.01 - np.array([40, 20, 10, 6, 4, 2, 1, 0.5, 0]),
-                      cmap="Blues", alpha=0.85)
+                      cmap=CMAP, alpha=0.9)
     fig_ridge.colorbar(cs, ax=axc, label="L(k, α)")
     axc.fill_betweenx(ag, 1, kg.max(), color="#f0f0f0", zorder=0.5)
     axc.text(1.01, 1.5, "k>1", color=MUTED, fontsize=8)
@@ -354,7 +368,6 @@ def _(C1, C2, C3, INK, MUTED, X, gpd_loglik, k_hat, np, plt, profile_loglik, the
     axp.set_title(fr"profile: L({th:.2f}) = {profile_loglik(th, X):.3f},  k̂={k_th:.3f}, α̂={a_th:.3f}")
     fig_ridge.tight_layout()
     fig_ridge
-    return
 
 
 @app.cell(hide_code=True)
@@ -390,7 +403,6 @@ def _(mo):
     sign of $h''(0)$. If $h''(0)>0$ there is an **odd** number of roots on each side (in practice 1 + 1);
     if $h''(0)<0$ an **even** number (0 or 2) on each side.
     """)
-    return
 
 
 @app.cell
@@ -427,7 +439,7 @@ def _(C1, C2, C3, MUTED, X, h, h_prime, np, plt):
                       arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.8))
     fig_h.tight_layout()
     fig_h
-    return
+    return (fig_h,)
 
 
 @app.cell(hide_code=True)
@@ -447,7 +459,6 @@ def _(mo):
     7. $(k_m,\alpha_m)$ = the best local maximum in $\mathcal A$; if there is none, **the MLE does not exist**.
     8. If $L(k_m,\alpha_m) > -n\ln X_{(n)}$ the MLE is $(k_m,\alpha_m)$, else it is the boundary point $(1, X_{(n)})$.
     """)
-    return
 
 
 @app.cell
@@ -605,11 +616,10 @@ def _(mo):
     In the application: the testing machine needs an **upper** threshold above every fibre's strength, so
     one wants an upper confidence bound for $Q(1)$.
     """)
-    return
 
 
 @app.cell
-def _(np, norm):
+def _(norm, np):
     def gpd_cov(k, alpha, n_):
         """Asymptotic covariance of (k_hat, alpha_hat), valid for k < 1/2."""
         return np.array([[(1 - k) ** 2, alpha * (1 - k)],
@@ -672,7 +682,6 @@ def _(X, ci_level, fit_ex, gpd_cov, mo, n, norm, np, pd, z):
     endpoint is very uncertain — a single sample of 15 fibres says little about the tail."""
         ),
     ])
-    return
 
 
 @app.cell
@@ -688,7 +697,7 @@ def _(C1, C2, INK, X, fit_ex, gpd_pdf, kde_epanechnikov, np, plt):
     ax2.set_title("Figure 2 (reproduced)")
     ax2.legend()
     fig2
-    return
+    return (fig2,)
 
 
 @app.cell(hide_code=True)
@@ -706,7 +715,6 @@ def _(mo):
 
     Hosking & Wallis (1987) observed that for $k>0$ and $n<25$ the MLE often does not exist — let's check.
     """)
-    return
 
 
 @app.cell
@@ -719,7 +727,20 @@ def _(mo):
 
 
 @app.cell
-def _(g_boxcox, genpareto, gpd_cov, gpd_loglik, grimshaw_mle, k_true, mo, np, pd, reps, sim_button, z):
+def _(
+    g_boxcox,
+    genpareto,
+    gpd_cov,
+    gpd_loglik,
+    grimshaw_mle,
+    k_true,
+    mo,
+    np,
+    pd,
+    reps,
+    sim_button,
+    z,
+):
     is_script = mo.app_meta().mode == "script"
     mo.stop(not (sim_button.value or is_script), mo.md("*Press **Run simulation**.*"))
 
@@ -783,7 +804,7 @@ def _(C1, C2, C3, MUTED, k_true, n_list, np, plt, sim):
     s3.set_title("coverage of the 95% asymptotic CI for k")
     fig_sim.tight_layout()
     fig_sim
-    return (status_pct,)
+    return fig_sim, status_pct
 
 
 @app.cell
@@ -802,7 +823,6 @@ def _(mo, sim, status_pct):
     algorithm detects."""
         ),
     ])
-    return
 
 
 @app.cell(hide_code=True)
@@ -827,7 +847,6 @@ def _(mo):
     4. compute **return levels**: the flow exceeded on average once every $N$ years,
        $x_N = u + Q(1-1/(\lambda N))$ with $\lambda$ = mean number of exceedances per year.
     """)
-    return
 
 
 @app.cell
@@ -869,7 +888,7 @@ def _(C1, INK, MUTED, gpd_cov, grimshaw_mle, nidd, np, plt, z):
     t2.axhline(0, color=MUTED, lw=1, ls="--")
     fig_thr.tight_layout()
     fig_thr
-    return
+    return (fig_thr,)
 
 
 @app.cell
@@ -880,7 +899,19 @@ def _(mo):
 
 
 @app.cell
-def _(genpareto, gpd_cov, gpd_loglik, grimshaw_mle, mo, n_years, nidd, np, pd, u_slider, z):
+def _(
+    genpareto,
+    gpd_cov,
+    gpd_loglik,
+    grimshaw_mle,
+    mo,
+    n_years,
+    nidd,
+    np,
+    pd,
+    u_slider,
+    z,
+):
     u0 = u_slider.value
     y_u = np.sort(nidd[nidd > u0] - u0)
     n_u = len(y_u)
@@ -915,7 +946,23 @@ def _(genpareto, gpd_cov, gpd_loglik, grimshaw_mle, mo, n_years, nidd, np, pd, u
 
 
 @app.cell
-def _(C1, C2, INK, MUTED, fit_n, gpd_pdf, gpd_quantile, lam, n_u, n_years, np, plt, quantile_se, u0, y_u, z):
+def _(
+    C1,
+    C2,
+    INK,
+    MUTED,
+    fit_n,
+    gpd_pdf,
+    gpd_quantile,
+    lam,
+    n_u,
+    np,
+    plt,
+    quantile_se,
+    u0,
+    y_u,
+    z,
+):
     kN, aN = fit_n["k"], fit_n["alpha"]
     fig_n, (q1, q2, q3) = plt.subplots(1, 3, figsize=(13, 3.8))
 
@@ -957,7 +1004,7 @@ def _(C1, C2, INK, MUTED, fit_n, gpd_pdf, gpd_quantile, lam, n_u, n_years, np, p
     rl = {N_: (u0 + gpd_quantile(1 - 1 / (lam * N_), kN, aN), quantile_se(1 - 1 / (lam * N_), kN, aN, n_u))
           for N_ in (10, 50, 100)}
     fig_n
-    return (rl,)
+    return fig_n, rl
 
 
 @app.cell
@@ -968,7 +1015,6 @@ def _(mo, n_years, rl, z):
         + f"\n\nThe 100-year level is an extrapolation far beyond the {n_years} years of record — the CI makes that visible. "
         "(The CI ignores the uncertainty in λ, which is small compared to the tail-shape uncertainty.)"
     )
-    return
 
 
 @app.cell(hide_code=True)
@@ -994,8 +1040,246 @@ def _(mo):
       estimation step only. Today, packages (`scipy`, R `evd`, `ismev`, `extRemes`) do this fit routinely —
       the paper's contribution is a reliable and transparent way to do it.
     """)
+
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## 10. Figures for the slides
+
+    The Beamer slides (`slides/`) use the figures of this notebook. The cell below builds the extra,
+    slide-only figures: the step-by-step frames that the slides reveal with `\only<n>{...}` overlays.
+    The export button (or running the notebook as a script, `python grimshaw_gpd_mle.py`) writes
+    every figure as PDF to `slides/figs/`.
+    """)
     return
 
+
+@app.cell
+def _(
+    C1,
+    C2,
+    C3,
+    CMAP,
+    INK,
+    MUTED,
+    X,
+    fit_ex,
+    gpd_loglik,
+    gpd_pdf,
+    h,
+    h_prime,
+    k_hat,
+    np,
+    plt,
+    profile_loglik,
+):
+    SLIDE_W = 6.4  # inches, about \textwidth of a 16:9 beamer frame
+    slide_figs = {}
+
+    # --- context: three tail regimes -------------------------------------------------
+    _x = np.linspace(1e-4, 5, 500)
+    _f, _a = plt.subplots(figsize=(3.4, 2.6))
+    for _k, _c, _lab, _ls in [(-0.4, C1, "$k=-0.4$ heavy tail", "-"), (0.0, MUTED, "$k=0$ exponential", "--"),
+                              (0.4, C2, r"$k=0.4$ endpoint $\alpha/k$", "-")]:
+        _a.plot(_x, gpd_pdf(_x, _k, 1.0), color=_c, ls=_ls, label=_lab)
+    _a.set_ylim(0, 1.25)
+    _a.set_xlabel("exceedance $x$")
+    _a.set_title(r"GPD densities, $\alpha=1$", fontsize=10)
+    _a.legend(fontsize=8)
+    _f.tight_layout()
+    slide_figs["context_gpd"] = _f
+
+    # --- 2-D log-likelihood surface ------------------------------------------------------
+    KLIM, ALIM = (-1.2, 1.15), (0.005, 1.6)
+    _kg = np.linspace(*KLIM, 300)
+    _ag = np.linspace(*ALIM, 300)
+    _K, _A = np.meshgrid(_kg, _ag)
+    _L = gpd_loglik(_K, _A, X)
+    _L = np.where(np.isfinite(_L), _L, np.nan)
+    _levels = 5.71 - np.array([40, 20, 10, 6, 4, 2, 1, 0.5, 0])
+
+    def surface(ax):
+        ax.contourf(_K, _A, _L, levels=_levels, cmap=CMAP)
+        ax.fill_betweenx(_ag, 1, KLIM[1], color="#e9e4de", zorder=0.5)
+        ax.plot([0, KLIM[1]], [0, KLIM[1] * X.max()], color=MUTED, lw=1.2)
+        ax.set_xlim(KLIM)
+        ax.set_ylim(ALIM)
+        ax.set_xlabel("shape $k$")
+        ax.set_ylabel(r"scale $\alpha$")
+        ax.grid(False)
+
+    _f, _a = plt.subplots(figsize=(3.4, 2.9))
+    surface(_a)
+    _a.text(0.3, 0.08, r"$\alpha = kX_{(n)}$", color=INK, fontsize=9)
+    _a.text(1.0, 1.45, " $k>1$", color=MUTED, fontsize=8)
+    _a.set_title("log-likelihood, fibre data", fontsize=10)
+    _f.tight_layout()
+    slide_figs["loglik_2d"] = _f
+
+    # --- dimension reduction: one frame per theta --------------------------------------
+    th_hat = fit_ex["k"] / fit_ex["alpha"]  # theta of the MLE
+    _th_r = np.concatenate([-np.geomspace(60, 1e-3, 200), np.geomspace(1e-3, 1 / X.max() - 1e-4, 300)])
+    _k_r = np.array([k_hat(t, X) for t in _th_r])
+    _tg = np.concatenate([np.linspace(-4.2, -1e-3, 300), np.linspace(1e-3, 1 / X.max() - 1e-6, 300)])
+    _pl = np.array([profile_loglik(t, X) for t in _tg])
+    for _i, _th in enumerate([-2.0, -0.4, 0.15, th_hat], start=1):
+        _f, (_a1, _a2) = plt.subplots(1, 2, figsize=(SLIDE_W, 2.3))
+        surface(_a1)
+        _a1.plot(_k_r, _k_r / _th_r, color=C2, lw=1.8, label=r"best point of each line")
+        _a1.plot(_kg, _kg / _th, color=C3, ls="--", lw=1.8, label=fr"line $k/\alpha={_th:.2f}$")
+        _kk = k_hat(_th, X)
+        _a1.plot(_kk, _kk / _th, "o", color=C3, ms=8, mec="white", mew=1.5)
+        if _i == 4:
+            _a1.plot(_kk, _kk / _th, "*", color=INK, ms=13, label="MLE")
+        _a1.legend(fontsize=7, loc="upper left")
+        _mask = _tg <= _th
+        for _side in (_tg < 0, _tg > 0):
+            _a2.plot(_tg[_mask & _side], _pl[_mask & _side], color=C2)
+        _a2.plot(_th, profile_loglik(_th, X), "o", color=C3, ms=8, mec="white", mew=1.5)
+        if _i == 4:
+            _a2.plot(_th, profile_loglik(_th, X), "*", color=INK, ms=13)
+        _a2.axvline(1 / X.max(), color=MUTED, lw=1, ls=":")
+        _a2.set_xlim(-4.3, 1.35)
+        _a2.set_ylim(1, 7)
+        _a2.set_xlabel(r"$\theta = k/\alpha$")
+        _a2.set_ylabel(r"profile $L(\theta)$")
+        _f.tight_layout()
+        slide_figs[f"reduction_{_i}"] = _f
+
+    # --- the algorithm in action: Newton (negative side), theta_3, bisection, theta_4 ----
+    _eps, _thL, _thU = 1e-6 / X.mean(), fit_ex["thL"], fit_ex["thU"]
+
+    def newton_path(start, a, b):
+        th_, path = start, [start]
+        for _ in range(300):
+            new = th_ - h(th_, X) / h_prime(th_, X)
+            if not (a <= new <= b):
+                new = (th_ + (a if new < a else b)) / 2
+            path.append(new)
+            if abs(new - th_) < _eps:
+                break
+            th_ = new
+        return path
+
+    neg_path = newton_path(_thL, _thL, -_eps)
+    th3 = newton_path(_thU, _eps, _thU)[-1]
+    _lo, _hi, brackets = _eps, th3, []
+    for _ in range(60):
+        brackets.append((_lo, _hi))
+        _m = (_lo + _hi) / 2
+        _lo, _hi = (_m, _hi) if np.sign(h(_m, X)) == -1.0 else (_lo, _m)
+    th4 = (_lo + _hi) / 2
+    _tneg = -np.geomspace(6000, 1e-4, 400)
+    _tpos = np.linspace(1e-4, _thU - 2e-6, 800)
+    _tz = np.linspace(1e-3, _thU - 1e-6, 1500)
+
+    def algo_frame(stage):
+        f, (a1, a2) = plt.subplots(1, 2, figsize=(SLIDE_W, 2.6))
+        a1.plot(_tneg, [h(t, X) for t in _tneg], color=C2)
+        a1.plot(_tpos, [h(t, X) for t in _tpos], color=C2)
+        a1.set_xscale("symlog", linthresh=1)
+        a1.set_ylim(-1.1, 0.35)
+        a1.axhline(0, color=MUTED, lw=1)
+        a1.axvline(_thL, color=C1, ls="--", lw=1.2)
+        a1.text(_thL, -0.6, r" $\theta_L$", color=C1, fontsize=9)
+        a1.set_xlabel(r"$\theta$ (symlog)")
+        a1.set_ylabel(r"$h(\theta)$")
+        a1.set_title("negative side", fontsize=10)
+        a2.plot(_tz, [h(t, X) for t in _tz], color=C2)
+        a2.set_xlim(0, 1.18)
+        a2.set_ylim(-0.02, 0.1)
+        a2.axhline(0, color=MUTED, lw=1)
+        a2.set_xlabel(r"$\theta$")
+        a2.set_title(r"positive side: $(0, 1/X_{(n)})$", fontsize=10)
+        pts = neg_path[:8] if stage == 1 else neg_path
+        a1.plot(pts, [h(t, X) for t in pts], "o", color=C1, ms=3.5)
+        a1.plot(pts[-1], h(pts[-1], X), "o", color=C1, ms=8, mec="white", mew=1.5)
+        if stage >= 2:
+            a1.text(-2500, 0.07, r"reaches $-\varepsilon$: no zero for $\theta<0$", fontsize=8, color=INK)
+        if stage >= 3:
+            a2.plot(th3, 0, "o", color=C1, ms=8, mec="white", mew=1.5)
+            a2.text(0.03, 0.088, r"$\theta_3\approx 1/X_{(n)}$: $h'<0$, local min, $k>1$", fontsize=8)
+        if stage in (4, 5):
+            lo_, hi_ = brackets[0 if stage == 4 else 3]
+            a2.axvspan(lo_, hi_, color=C3, alpha=0.25, lw=0)
+            a2.axvline((lo_ + hi_) / 2, color=C3, lw=1.3)
+            a2.text(0.03, 0.066, "bisection on $(\\varepsilon, \\theta_3)$, step "
+                    + ("1" if stage == 4 else "4"), fontsize=8)
+        if stage == 6:
+            k4 = k_hat(th4, X)
+            a2.plot(th4, 0, "*", color=INK, ms=13)
+            a2.text(0.03, 0.06, fr"$\theta_4={th4:.4f}$: $\hat k={k4:.4f}$, $\hat\alpha={k4 / th4:.4f}$",
+                    fontsize=8)
+        f.tight_layout()
+        return f
+
+    for _s in range(1, 7):
+        slide_figs[f"algorithm_{_s}"] = algo_frame(_s)
+    slide_figs["reduction_4"]
+    return SLIDE_W, slide_figs
+
+
+@app.cell
+def _(mo):
+    export_button = mo.ui.run_button(label="Export figures to slides/figs")
+    export_button
+    return (export_button,)
+
+
+@app.cell
+def _(
+    SLIDE_W,
+    export_button,
+    fig2,
+    fig_h,
+    fig_n,
+    fig_sim,
+    fig_thr,
+    mo,
+    slide_figs,
+):
+    mo.stop(not (export_button.value or mo.app_meta().mode == "script"),
+            mo.md("*Press the button to (re)write `slides/figs/`.*"))
+    import textwrap
+
+    from matplotlib.backends.backend_agg import FigureCanvasAgg
+
+    out_dir = mo.notebook_dir() / "slides" / "figs"
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    # notebook figures: resize to slide size with wrapped titles and small legends, save, restore.
+    # (name, figure, width, height, index of a single panel to keep or None for the whole figure)
+    notebook_figs = [("h_theta", fig_h, 7.0, 3.3, 1), ("fig2_density", fig2, 4.0, 2.9, None),
+                     ("simulation", fig_sim, SLIDE_W, 2.6, None), ("nidd_threshold", fig_thr, SLIDE_W, 2.5, None),
+                     ("nidd_fit", fig_n, SLIDE_W, 2.5, None)]
+    written = []
+    for _name, _fig, _w, _height, _panel in notebook_figs:
+        _size = _fig.get_size_inches().copy()
+        _titles = [_ax.get_title() for _ax in _fig.axes]
+        for _ax in _fig.axes:
+            _ax.set_title(textwrap.fill(_ax.get_title(), 26), fontsize=9)
+            if _ax.get_legend() is not None:
+                for _t in _ax.get_legend().get_texts():
+                    _t.set_fontsize(7)
+        _fig.set_size_inches(_w, _height)
+        _fig.tight_layout()
+        _bbox = "tight"
+        if _panel is not None:  # save only one panel of a multi-panel figure
+            _r = FigureCanvasAgg(_fig).get_renderer()  # works in script and app mode
+            _bbox = _fig.axes[_panel].get_tightbbox(_r).transformed(_fig.dpi_scale_trans.inverted()).padded(0.05)
+        _fig.savefig(out_dir / f"{_name}.pdf", transparent=True, bbox_inches=_bbox)
+        for _ax, _t in zip(_fig.axes, _titles):
+            _ax.set_title(_t)
+        _fig.set_size_inches(*_size)
+        _fig.tight_layout()
+        written.append(f"{_name}.pdf")
+    for _name, _fig in slide_figs.items():
+        _fig.savefig(out_dir / f"{_name}.pdf", transparent=True, bbox_inches="tight")
+        written.append(f"{_name}.pdf")
+    mo.md(f"Wrote {len(written)} figures to `{out_dir}`: " + ", ".join(written))
+    return
 
 if __name__ == "__main__":
     app.run()

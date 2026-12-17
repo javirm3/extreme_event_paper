@@ -1,0 +1,62 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme[progressbar=frametitle]{metropolis}
+\usepackage{appendixnumberbeamer}
+
+\usepackage{amsmath, amssymb, mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\graphicspath{{figs/}}
+
+% ---- PALETA GRANATE ----
+\definecolor{bg}{HTML}{F2EFEA}        % gris piedra claro
+\definecolor{text}{HTML}{1A1A1A}      % gris antracita
+\definecolor{primary}{HTML}{7B1E3C}   % granate
+\definecolor{accent}{HTML}{C44949}    % rojo coral suave
+\definecolor{blockbg}{HTML}{F8F2EE}   % crema para bloques
+
+% ---- FONDO Y TEXTO ----
+\setbeamercolor{background canvas}{bg=bg}
+\setbeamercolor{normal text}{fg=text,bg=bg}
+
+% ---- TITULOS ----
+\setbeamercolor{frametitle}{fg=white, bg=primary!85!black}
+\setbeamerfont{frametitle}{series=\bfseries}
+\setbeamercolor{title}{fg=primary}
+\setbeamercolor{structure}{fg=primary}
+
+% ---- BARRA DE PROGRESO ----
+\setbeamercolor{progress bar}{fg=primary,bg=bg!70!white}
+
+% ---- BLOQUES ----
+\setbeamercolor{block title}{fg=white,bg=primary}
+\setbeamercolor{block body}{bg=blockbg,fg=text}
+\setbeamercolor{block title alerted}{fg=white, bg=accent}
+\setbeamercolor{block body alerted}{bg=blockbg!70!white, fg=text}
+\setbeamercolor{block title example}{fg=white, bg=primary!70!black}
+\setbeamercolor{block body example}{bg=blockbg, fg=text}
+\setbeamercolor{alerted text}{fg=accent}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+
+% ---- NOTATION ----
+\newcommand{\Xn}{X_{(n)}}
+\newcommand{\Xone}{X_{(1)}}
+
+\title{Computing Maximum Likelihood Estimates for the Generalized Pareto Distribution}
+\subtitle{S.\,D.\ Grimshaw, \emph{Technometrics} 35(2), 1993}
+\author{Javier Rodríguez Martínez \and Guillermo Gómez Tejedor}
+\institute{MSIAM --- Spatial point processes and extreme event analysis}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+% ------------------------------------------------------------
+\input{javi}    % context, difficulty, key idea, theorem, algorithm
+\input{guille}  % algorithm in action, results, simulation, application, limitations
+% ------------------------------------------------------------
+
+\end{document}

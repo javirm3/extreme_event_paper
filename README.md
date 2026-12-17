@@ -10,70 +10,74 @@ Technometrics 35(2), 185–191.
 
 | Archivo | Qué es |
 |---|---|
-| `grimshaw_gpd_mle.py` | Notebook marimo completo: repaso de la GPD, verosimilitud perfil, algoritmo de la Sección 3, ICs asintóticos, estudio de simulación y aplicación al río Nidd. Interactivo (sliders). |
-| `grimshaw_slides.py` | Diapositivas (reveal.js) de 10 minutos, con animaciones SVG y notas del orador. |
-| `layouts/grimshaw_slides.slides.json` | Layout de las diapositivas: tipo de cada celda (slide / fragment / skip / sub-slide), notas del orador y transición. |
+| `grimshaw_gpd_mle.py` | Notebook marimo: repaso de la GPD, verosimilitud perfil, algoritmo de la Sección 3, ICs asintóticos, estudio de simulación, aplicación al río Nidd y **exportación de las figuras de las diapositivas** (sección 10). |
+| `slides/main.tex` | Diapositivas Beamer (metropolis, paleta granate). Incluye `javi.tex` y `guille.tex`. |
+| `slides/javi.tex`, `slides/guille.tex` | La parte de cada uno: cada uno edita su archivo. |
+| `slides/figs/` | Figuras en PDF generadas por el notebook. **No editar a mano.** |
+| `slides/main.pdf` | Diapositivas compiladas (lo que se sube a Moodle). |
 | `TRABAJO.md` | Descripción del encargo, resumen del paper, lo que hemos hecho, resultados y tareas pendientes. |
 | `requirements.txt` | Dependencias para instalar con pip (si no se usa uv). |
 | `nidd.csv.d` | Picos de caudal del río Nidd > 65 m³/s, 1934–1969 (154 valores). |
+| `layouts/` | Layouts de marimo del notebook. |
 
-## Requisitos
+## Flujo de trabajo
 
-Solo hace falta [uv](https://docs.astral.sh/uv/). Las dependencias (marimo, numpy, scipy, pandas, matplotlib)
-están declaradas dentro de cada notebook (PEP 723) y `--sandbox` las instala en un entorno aislado.
+```
+grimshaw_gpd_mle.py  ──(sección 10: export)──▶  slides/figs/*.pdf  ──(\includegraphics)──▶  slides/main.pdf
+```
+
+1. Cambias el análisis en el notebook (umbral, simulación, colores…).
+2. Regeneras las figuras: botón **Export figures to slides/figs** al final del notebook, o en terminal
+   `uv run grimshaw_gpd_mle.py` (en modo script se exportan solas).
+3. Recompilas las diapositivas (en el editor online o con `latexmk -pdf main.tex` dentro de `slides/`).
+4. Commit de todo, figuras y PDF incluidos.
+
+Las "animaciones" son overlays de Beamer: el notebook genera un fotograma por paso
+(`reduction_1..4.pdf`, `algorithm_1..6.pdf`) y la diapositiva los muestra con `\only<n>{...}`.
+
+## Ejecutar el notebook
+
+### Con uv (recomendado)
+
+Las dependencias están declaradas dentro del notebook (PEP 723) y `--sandbox` las instala en un entorno aislado.
 
 ```bash
-# macOS / Linux
+# instalar uv — macOS / Linux
 curl -LsSf https://astral.sh/uv/install.sh | sh
 # Windows (PowerShell)
 powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
 ```
 
-## Uso
-
-Desde esta carpeta:
-
 ```bash
-# Notebook completo, editable
-uvx marimo edit --sandbox grimshaw_gpd_mle.py
-
-# Diapositivas en modo presentación (se abren en el navegador)
-uvx marimo run --sandbox grimshaw_slides.py
-
-# Editar las diapositivas (vista "Slides" en el menú de layout, arriba a la derecha)
-uvx marimo edit --sandbox grimshaw_slides.py
+uvx marimo edit --sandbox grimshaw_gpd_mle.py   # notebook interactivo
+uv run grimshaw_gpd_mle.py                      # solo regenerar las figuras de slides/figs
 ```
-
-En las diapositivas: flechas ← → para avanzar, ↓ para la diapositiva de reserva bajo la conclusión.
-La primera carga tarda ~20 s (el estudio de simulación se calcula al arrancar).
-Las animaciones son SVG generados en Python (SMIL) y se repiten en bucle.
 
 ### Sin uv (pip o conda)
 
-Con Python ≥ 3.11:
+Con Python ≥ 3.11, en un entorno nuevo (no el Python base de Anaconda):
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
-marimo edit grimshaw_gpd_mle.py    # notebook
-marimo run grimshaw_slides.py      # diapositivas
+marimo edit grimshaw_gpd_mle.py    # notebook interactivo
+python grimshaw_gpd_mle.py         # solo regenerar las figuras
 ```
 
-Con conda: `conda create -n gpd python=3.12` → `conda activate gpd` → `pip install -r requirements.txt`, y los mismos comandos `marimo`.
+Con conda: `conda create -n gpd python=3.12` → `conda activate gpd` → `pip install -r requirements.txt`.
 
-## Exportar a PDF (para Moodle)
+## Compilar las diapositivas
+
+Archivo principal: `slides/main.tex` (pdfLaTeX). Necesita el tema `metropolis` (incluido en TeX Live / MiKTeX
+completos y en los editores online habituales).
 
 ```bash
-uvx --with nbformat --with nbconvert --with playwright marimo export pdf --sandbox \
-    grimshaw_slides.py -o grimshaw_slides.pdf --as=slides --raster-server=live
+cd slides && latexmk -pdf main.tex
 ```
-
-Requiere Chromium para Playwright (`uvx playwright install chromium`). En el PDF las animaciones
-salen como una imagen fija.
 
 ## Notas
 
 - Convención de signos: el `k` de Grimshaw es `-ξ` de Coles / `scipy.stats.genpareto` (`c = -k`).
-- El PDF del paper no está en el repo (copyright).
+- El PDF del paper (`B3-Computing-MLE.pdf`) no está en el repo (copyright).

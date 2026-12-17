@@ -1,0 +1,132 @@
+% ============================================================
+%  Guille: algorithm in action, results, simulation, application,
+%  limitations, conclusion (~5 min)
+%  Figures: exported from ../grimshaw_gpd_mle.py (section 10)
+% ============================================================
+
+% ~1:00 ------------------------------------------------------
+\begin{frame}{The algorithm in action on the fibre data}
+  \small $h''(0)=-0.0085<0$ $\Rightarrow$ 0 or 2 roots on each side.
+  \begin{center}
+    \only<1>{\includegraphics[width=0.95\textwidth]{algorithm_1}}%
+    \only<2>{\includegraphics[width=0.95\textwidth]{algorithm_2}}%
+    \only<3>{\includegraphics[width=0.95\textwidth]{algorithm_3}}%
+    \only<4>{\includegraphics[width=0.95\textwidth]{algorithm_4}}%
+    \only<5>{\includegraphics[width=0.95\textwidth]{algorithm_5}}%
+    \only<6>{\includegraphics[width=0.95\textwidth]{algorithm_6}}%
+  \end{center}
+  \vspace{-0.8em}
+  \only<1>{Bounded Newton--Raphson from $\theta_L=-3994.5$\ldots}%
+  \only<2>{\ldots slides all the way to $-\varepsilon$: \textbf{no root} with $\theta<0$.}%
+  \only<3>{From $\theta_U$: root $\theta_3$, but $h'(\theta_3)<0$ (local min, $k>1$) $\Rightarrow$ a second root lies in $(\varepsilon,\theta_3)$.}%
+  \only<4-5>{Signs are known at both ends $\Rightarrow$ \textbf{bisection} halves the bracket at every step.}%
+  \only<6>{$\theta_4$ is a local max with $k\le1$ and $L=5.698 > L_b=1.986$: \alert{this is the MLE}.}
+\end{frame}
+
+% ~0:40 ------------------------------------------------------
+\begin{frame}{Results: the paper is reproduced}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \small
+      \begin{tabular}{lrr}
+        \toprule
+        quantity & ours & paper \\
+        \midrule
+        $\theta_L$ & $-3994.490$ & $-3994.490$ \\
+        $h''(0)$ & $-0.008455$ & $-0.008455$ \\
+        $\hat k$ & $0.117698$ & $0.117698$ \\
+        $\hat\alpha$ & $0.283040$ & $0.283040$ \\
+        $L(\hat k,\hat\alpha)$ & $5.697968$ & $5.697968$ \\
+        $L_b$ & $1.985838$ & $1.985838$ \\
+        $\hat Q(1)=\hat\alpha/\hat k$ & $2.405$ & $2.405$ \\
+        95\% upper bound $Q(1)$ & $9.10$ & $9.10$ \\
+        \bottomrule
+      \end{tabular}
+      \medskip
+
+      Asymptotic covariance (for $k<\tfrac12$):\\
+      $\frac1n\begin{psmallmatrix}(1-k)^2 & \alpha(1-k)\\ \alpha(1-k) & 2\alpha^2(1-k)\end{psmallmatrix}$
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{fig2_density}\\
+      \footnotesize Fig.~2: fitted GPD over the KDE of the data.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ~1:00 ------------------------------------------------------
+\begin{frame}{Simulation study (ours)}
+  \centering
+  \includegraphics[width=0.85\textwidth]{simulation}
+  \begin{itemize}\small
+    \item For $k=0.2$ the \alert{MLE does not exist} in 44\% of samples with $n=10$, 22\% with $n=15$, 0\% from $n=50$:
+          the algorithm says so, \texttt{scipy} silently returns a number.
+    \item With the \texttt{rtsafe} safeguard it never does worse than \texttt{scipy.stats.genpareto.fit}.
+    \item Wald CIs for $k$ under-cover for small $n$ (60--80\% for $n\le 50$; 89\% at $n=200$).
+  \end{itemize}
+\end{frame}
+
+% ~1:00 ------------------------------------------------------
+\begin{frame}{Application: River Nidd floods (154 peaks $>65$ m$^3$/s, 1934--1969)}
+  \only<1>{%
+    \centering
+    \includegraphics[width=\textwidth]{nidd_threshold}\\[0.3em]
+    \raggedright\small Mean residual life and parameter stability: $\hat k$ changes sign with the threshold
+    ($\approx-0.4$ for $u<90$, $\approx 0$--$0.25$ for $u\ge100$) $\Rightarrow$ we take $u=110$ (31 exceedances).}%
+  \only<2>{%
+    \centering
+    \includegraphics[width=\textwidth]{nidd_fit}\\[0.3em]
+    \raggedright\small $u=110$: $\hat k = 0.070$, $\hat\alpha = 56.4$.
+    100-year flood $\approx \mathbf{327}$ m$^3$/s, 95\% CI $[224, 430]$.}
+\end{frame}
+
+% ~0:55 ------------------------------------------------------
+\begin{frame}{Strengths and limitations}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{Strengths}
+      \begin{itemize}\small
+        \item 2-D problem $\to$ 1-D root search on a known interval.
+        \item Finds \emph{all} candidate roots, detects when the MLE \alert{does not exist}.
+        \item Cheap and exact: reproduces every number of the paper.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \pause
+      \textbf{Limitations}
+      \begin{itemize}\small
+        \item Plain Newton from $\theta_L$ can overshoot (heavy tails): needs the \texttt{rtsafe} safeguard.
+        \item Near $1/\Xn$ the profile blows up within $e^{-n}$: limited by floating point.
+        \item Asymptotics need $k<\tfrac12$ and large $n$; does not address threshold choice.
+        \item No help when the MLE does not exist: use PWM or Bayesian / penalised estimators.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ~0:25 ------------------------------------------------------
+\begin{frame}{Conclusion}
+  \begin{itemize}
+    \item The reparametrisation $\theta=k/\alpha$ turns GPD maximum likelihood into a
+          \alert{safe one-dimensional root search}.
+    \item The theorem bounds the roots and counts them; the algorithm finds the MLE or proves it does not exist.
+    \item We reproduced every number of the paper, stressed the algorithm by simulation and applied it to river floods.
+  \end{itemize}
+  \vfill
+  \footnotesize
+  Grimshaw (1993) \emph{Technometrics} 35(2) \textbullet\ Davison (1984) \textbullet\ Hosking \& Wallis (1987) \emph{Technometrics} 29
+  \textbullet\ Coles (2001) \emph{An Introduction to Statistical Modeling of Extreme Values}.\\
+  Code: \texttt{grimshaw\_gpd\_mle.py} (marimo notebook).
+\end{frame}
+
+% ------------------------------------------------------------
+\appendix
+\begin{frame}{Backup: why $\hat k(\theta)$ is explicit}
+  With $\alpha = k/\theta$:
+  \[ L(k,\theta) = -n\ln k + n\ln\theta + \Big(\frac1k-1\Big)\sum_i\ln(1-\theta X_i). \]
+  For fixed $\theta$, $\partial L/\partial k = -\dfrac nk - \dfrac1{k^2}\sum_i\ln(1-\theta X_i) = 0$ gives
+  \[ \hat k(\theta) = -\frac1n\sum_i\ln(1-\theta X_i), \]
+  and substituting,
+  \[ L(\theta) = -n - \sum_i\ln(1-\theta X_i) - n\ln\Big[-\frac{1}{n\theta}\sum_i\ln(1-\theta X_i)\Big]. \]
+\end{frame}

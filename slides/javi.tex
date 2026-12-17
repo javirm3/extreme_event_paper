@@ -1,0 +1,103 @@
+% ============================================================
+%  Javi: context, difficulty, key idea, theorem, algorithm (~5 min)
+%  Figures: exported from ../grimshaw_gpd_mle.py (section 10)
+% ============================================================
+
+% ~0:50 ------------------------------------------------------
+\begin{frame}{Context: exceedances over a threshold}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \begin{itemize}
+        \item Peaks-over-threshold: the excesses $X = Y-u \mid Y>u$ over a high
+              threshold $u$ are approximately \alert{generalized Pareto} (Pickands 1975):
+              \[ F(x;k,\alpha) = 1-\Big(1-\frac{kx}{\alpha}\Big)^{1/k} \]
+        \item Shape $k$ ($=-\xi$ of Coles / \texttt{scipy}), scale $\alpha>0$.
+        \item The \alert{MLE} is preferred: asymptotically normal and efficient for $k<\tfrac12$\ldots
+        \item \ldots but it has \alert{no closed form}.
+      \end{itemize}
+      \small\textbf{Data:} 15 nylon fibre strengths over a threshold.
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{context_gpd}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ~0:50 ------------------------------------------------------
+\begin{frame}{Why is the MLE hard to compute?}
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+      \[ L(k,\alpha) = -n\ln\alpha + \Big(\frac1k-1\Big)\sum_{i=1}^n \ln\Big(1-\frac{kX_i}{\alpha}\Big) \]
+      \begin{enumerate}
+        \item \textbf{Parameter-dependent support:} for $k>0$ we need $\alpha > k\Xn$ (white region).
+        \item \textbf{Unbounded likelihood:} for $k>1$, $L\to+\infty$ as $\alpha/k \downarrow \Xn$\\
+              $\Rightarrow$ impose $k\le 1$; boundary value $L_b = -n\ln \Xn$ at $k=1$.
+        \item \textbf{The MLE may not exist} (small $n$, $k>0$).
+      \end{enumerate}
+      \small A plain 2-D Newton--Raphson can leave the domain or diverge.
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{loglik_2d}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ~1:15 ------------------------------------------------------
+\begin{frame}{Key idea: from 2-D to 1-D with $\theta = k/\alpha$ (Davison 1984)}
+  A fixed $\theta$ is a \alert{line through the origin} $\alpha = k/\theta$.
+  On each line the best $k$ is explicit:
+  \[ \hat k(\theta) = -\frac1n\sum_{i=1}^n \ln(1-\theta X_i), \qquad \hat\alpha(\theta) = \hat k(\theta)/\theta . \]
+  \vspace{-1.2em}
+  \begin{center}
+    \only<1>{\includegraphics[width=0.88\textwidth]{reduction_1}}%
+    \only<2>{\includegraphics[width=0.88\textwidth]{reduction_2}}%
+    \only<3>{\includegraphics[width=0.88\textwidth]{reduction_3}}%
+    \only<4>{\includegraphics[width=0.88\textwidth]{reduction_4}}%
+  \end{center}
+  \vspace{-1em}
+  \only<1-3>{\small Moving $\theta$, the best point slides along the ridge; its height is the \textbf{profile log-likelihood} $L(\theta)$.}%
+  \only<4>{\small The highest point of the ridge is the MLE: maximise $L(\theta)$ over \textbf{one} variable $\theta < 1/\Xn$.}
+\end{frame}
+
+% ~0:55 ------------------------------------------------------
+\begin{frame}{Roots of $h(\theta)$ and the theorem}
+  $\dfrac{dL}{d\theta}=0 \iff h(\theta)=0$, \quad
+  $h(\theta) = \Big[1+\frac1n\sum\ln(1-\theta X_i)\Big]\Big[\frac1n\sum(1-\theta X_i)^{-1}\Big]-1$
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Theorem}
+        \small
+        \begin{itemize}
+          \item $h(\theta)<0$ for $\theta<\theta_L = \dfrac{2(\Xone-\bar X)}{\Xone^2}$; \ $h\to-\infty$ at $1/\Xn$.
+          \item $h(0)=h'(0)=0$, \ $h''(0) = \frac1n\sum X_i^2 - 2\bar X^2$:\\
+                its sign gives the \alert{parity} of the number of roots on each side.
+          \item $h'(\theta)$ is explicit $\Rightarrow$ Newton--Raphson.
+        \end{itemize}
+      \end{block}
+      \small All roots lie in $(\theta_L,0)\cup(0,1/\Xn)$. Local max of $L$ $\Leftrightarrow$ root with $h'>0$.
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \centering
+      \includegraphics[width=0.95\textwidth]{h_theta}\\
+      \footnotesize $h(\theta)$ for the fibre data on $(0, 1/\Xn)$.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ~0:45 ------------------------------------------------------
+\begin{frame}{The algorithm (Section 3)}
+  \begin{enumerate}[<+->]
+    \item $\varepsilon = 10^{-6}/\bar X$; \ bounds $\theta_L$ and $\theta_U = 1/\Xn - \varepsilon$; \ compute $h''(0)$.
+    \item $h''(0)>0$: \textbf{one root on each side} $\to$ bounded Newton--Raphson (\texttt{rtsafe}) from $\theta_L$ and from $\theta_U$.
+    \item $h''(0)<0$: \textbf{0 or 2 roots on each side} $\to$ bounded Newton from the outer end;
+          if it reaches $\pm\varepsilon$ there is no root, otherwise the sign of $h'$ locates the second one $\to$ \textbf{bisection}.
+    \item For each root: $k_i = -\frac1n\sum\ln(1-\theta_iX_i)$, \ $\alpha_i = k_i/\theta_i$, \ evaluate $L(k_i,\alpha_i)$.
+    \item Best local max with $k\le1$; \alert{none $\Rightarrow$ the MLE does not exist}.
+          Compare with the boundary value $L_b$ at $(1,\Xn)$.
+  \end{enumerate}
+  \onslide<6>{\begin{alertblock}{}
+    Every search stays in a \textbf{known interval}: no divergence, no convergence to the singularity $1/\Xn$ or to the trivial root $0$.
+  \end{alertblock}}
+\end{frame}

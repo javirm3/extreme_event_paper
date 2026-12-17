@@ -46,33 +46,34 @@ Notebook marimo interactivo para entender el paper:
 9. Aplicación al **río Nidd** con elección del umbral, QQ-plot y niveles de retorno.
 10. Conclusiones y limitaciones.
 
-### 2. Diapositivas: `grimshaw_slides.py` (+ `layouts/grimshaw_slides.slides.json`)
+### 2. Diapositivas: `slides/` (Beamer, tema metropolis granate)
 
-Presentación reveal.js de ~10 min (12 diapositivas + 1 de reserva), con notas del orador y tiempos:
+`slides/main.tex` incluye `javi.tex` (diapositivas 1–6) y `guille.tex` (7–12 y la de reserva). Las figuras están en
+`slides/figs/` y **las genera el notebook** (sección 10, botón *Export figures* o `python grimshaw_gpd_mle.py`).
+Así no hay código duplicado: si cambia el análisis, se regeneran las figuras y se recompila.
 
-| # | Diapositiva | Tiempo aprox. |
-|---|---|---|
-| 1 | Título | 0:20 |
-| 2 | Contexto: excesos sobre umbral y GPD | 0:50 |
-| 3 | Por qué el MLE es difícil | 0:50 |
-| 4 | **Animación:** reducción 2-D → 1-D con $\theta=k/\alpha$ | 1:15 |
-| 5 | Raíces de $h(\theta)$ y el teorema | 0:55 |
-| 6 | El algoritmo (Sección 3) | 0:45 |
-| 7 | **Animación:** el algoritmo funcionando sobre los datos del paper | 1:00 |
-| 8 | Resultados: todo reproducido | 0:40 |
-| 9 | Estudio de simulación | 1:00 |
-| 10 | Aplicación: río Nidd | 1:00 |
-| 11 | Limitaciones (con *fragment*) | 0:55 |
-| 12 | Conclusión y referencias | 0:25 |
-| ↓ | Reserva: por qué $\hat k(\theta)$ es explícito | (preguntas) |
+| # | Diapositiva | Quién | Tiempo aprox. |
+|---|---|---|---|
+| 1 | Contexto: excesos sobre umbral y GPD | Javi | 0:50 |
+| 2 | Por qué el MLE es difícil | Javi | 0:50 |
+| 3 | **Paso a paso (4 overlays):** reducción 2-D → 1-D con $\theta=k/\alpha$ | Javi | 1:15 |
+| 4 | Raíces de $h(\theta)$ y el teorema | Javi | 0:55 |
+| 5 | El algoritmo (Sección 3), punto a punto | Javi | 0:45 |
+| 6 | **Paso a paso (6 overlays):** el algoritmo sobre los datos del paper | Guille | 1:00 |
+| 7 | Resultados: todo reproducido | Guille | 0:40 |
+| 8 | Estudio de simulación | Guille | 1:00 |
+| 9 | Aplicación: río Nidd (2 overlays: umbral, ajuste) | Guille | 1:00 |
+| 10 | Fortalezas y limitaciones | Guille | 0:55 |
+| 11 | Conclusión y referencias | Guille | 0:25 |
+| A | Reserva: por qué $\hat k(\theta)$ es explícito | — | (preguntas) |
 
-Las animaciones son **SVG generados en Python con SMIL**, en bucle:
+Las "animaciones" se hacen con `\only<n>{...}`: cada pulsación cambia a la siguiente figura.
 
-- **Reducción de dimensión:** la recta $k/\alpha=\theta$ gira por el origen, el punto óptimo recorre la cresta y a la derecha
-  se dibuja la verosimilitud perfil $L(\theta)$ hasta llegar al MLE ★.
-- **Algoritmo en acción:** Newton desde $\theta_L$ se desliza hasta $-\varepsilon$ (no hay raíz negativa). En el lado positivo,
-  Newton desde $\theta_U$ encuentra $\theta_3$ (mínimo local, $k>1$) y la bisección en $(\varepsilon,\theta_3)$ converge a
-  $\theta_4=0.4158$, es decir al MLE.
+- **Reducción de dimensión** (`reduction_1..4.pdf`): la recta $k/\alpha=\theta$ con $\theta=-2, -0.4, 0.15$ y $\hat\theta$.
+  El punto óptimo recorre la cresta y a la derecha se dibuja la verosimilitud perfil $L(\theta)$ hasta el MLE ★.
+- **Algoritmo en acción** (`algorithm_1..6.pdf`): Newton desde $\theta_L$ se desliza hasta $-\varepsilon$ (no hay raíz
+  negativa); Newton desde $\theta_U$ encuentra $\theta_3$ (mínimo local, $k>1$); la bisección en $(\varepsilon,\theta_3)$
+  converge a $\theta_4=0.4158$, el MLE.
 
 ### 3. Resultados principales
 
@@ -98,9 +99,8 @@ Las animaciones son **SVG generados en Python con SMIL**, en bucle:
 
 ## Pendiente
 
-- [ ] Exportar el PDF de las diapositivas y subirlo a Moodle antes del **6 de enero, 18:00** (comando en `README.md`).
-      En el PDF las animaciones salen como imagen fija.
-- [ ] Ensayar con cronómetro: las notas suman ~9:55.
-- [ ] Repartir las diapositivas entre los dos.
+- [ ] Subir `slides/main.pdf` a Moodle antes del **6 de enero, 18:00** (solo uno de los dos).
+- [ ] Ensayar con cronómetro: los tiempos de la tabla suman ~9:35 más el título.
+- [ ] Revisar el reparto Javi / Guille.
 - [ ] Preparar respuestas a preguntas probables: ¿por qué $k\le1$? ¿qué pasa si $k>1/2$? ¿cómo elegir el umbral?
       ¿por qué no usar scipy directamente? ¿PWM vs MLE?
