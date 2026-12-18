@@ -1,0 +1,39 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='600' height='260' viewBox='0 0 600 260'>
+<defs>
+<marker id='ar' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='context-stroke'/></marker>
+<marker id='arT' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#1A1A1A'/></marker>
+<marker id='arA' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='5' markerHeight='5' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#C44949'/></marker>
+<marker id='arG' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#9A9A9A'/></marker>
+</defs>
+<line x1='20' y1='40' x2='380' y2='40' stroke='#C29BA4' stroke-width='4' stroke-linecap='round'/>
+<line x1='150' y1='40' x2='250' y2='40' stroke='#7B1E3C' stroke-width='6' stroke-linecap='round'/>
+<text x='200' y='26' font-family='Fira Sans, Helvetica, Arial, sans-serif' font-size='20' text-anchor='middle' fill='#1A1A1A' font-weight='normal'>short piece</text>
+<line x1='150' y1='46' x2='85' y2='108' stroke='#9A9A9A' stroke-width='1.5' stroke-dasharray='5,4'/>
+<line x1='250' y1='46' x2='329' y2='108' stroke='#9A9A9A' stroke-width='1.5' stroke-dasharray='5,4'/>
+<rect x='25' y='112' width='60' height='76' rx='4' fill='#9A9A9A'/>
+<rect x='329' y='112' width='60' height='76' rx='4' fill='#9A9A9A'/>
+<polyline points='85.0,150.0 194.0,150.0 199.0,144.0 203.0,155.0' fill='none' stroke='#7B1E3C' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round' />
+<polyline points='329.0,150.0 222.0,150.0 217.0,156.0 213.0,145.0' fill='none' stroke='#7B1E3C' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round' />
+<line x1='221.0' y1='150.0' x2='234.0' y2='150.0' stroke='#C44949' stroke-width='3' stroke-linecap='round'/>
+<line x1='217.2' y1='159.2' x2='226.4' y2='168.4' stroke='#C44949' stroke-width='3' stroke-linecap='round'/>
+<line x1='208.0' y1='163.0' x2='208.0' y2='176.0' stroke='#C44949' stroke-width='3' stroke-linecap='round'/>
+<line x1='198.8' y1='159.2' x2='189.6' y2='168.4' stroke='#C44949' stroke-width='3' stroke-linecap='round'/>
+<line x1='195.0' y1='150.0' x2='182.0' y2='150.0' stroke='#C44949' stroke-width='3' stroke-linecap='round'/>
+<line x1='198.8' y1='140.8' x2='189.6' y2='131.6' stroke='#C44949' stroke-width='3' stroke-linecap='round'/>
+<line x1='208.0' y1='137.0' x2='208.0' y2='124.0' stroke='#C44949' stroke-width='3' stroke-linecap='round'/>
+<line x1='217.2' y1='140.8' x2='226.4' y2='131.6' stroke='#C44949' stroke-width='3' stroke-linecap='round'/>
+<text x='208' y='115' font-family='Fira Sans, Helvetica, Arial, sans-serif' font-size='22' text-anchor='middle' fill='#C44949' font-weight='bold'>BREAK</text>
+<line x1='60' y1='218' x2='8' y2='218' stroke='#C44949' stroke-width='4' marker-end='url(#arA)'/>
+<line x1='354' y1='218' x2='406' y2='218' stroke='#C44949' stroke-width='4' marker-end='url(#arA)'/>
+<text x='200' y='226' font-family='Fira Sans, Helvetica, Arial, sans-serif' font-size='20' text-anchor='middle' fill='#1A1A1A' font-weight='normal'>increasing load</text>
+<line x1='430' y1='232' x2='592' y2='232' stroke='#1A1A1A' stroke-width='2' marker-end='url(#arT)'/>
+<line x1='430' y1='232' x2='430' y2='28' stroke='#1A1A1A' stroke-width='2' marker-end='url(#arT)'/>
+<text x='592' y='256' font-family='Fira Sans, Helvetica, Arial, sans-serif' font-size='18' text-anchor='end' fill='#1A1A1A' font-weight='normal'>time</text>
+<text x='438' y='36' font-family='Fira Sans, Helvetica, Arial, sans-serif' font-size='18' text-anchor='start' fill='#1A1A1A' font-weight='normal'>load</text>
+<line x1='430' y1='178' x2='588' y2='178' stroke='#9A9A9A' stroke-width='2' stroke-dasharray='6,4'/>
+<text x='438' y='198' font-family='Fira Sans, Helvetica, Arial, sans-serif' font-size='18' text-anchor='start' fill='#1A1A1A' font-weight='normal' font-style='italic'>threshold u</text>
+<path d='M430,178 C480,138 520,97 545,72 L545,232' fill='none' stroke='#7B1E3C' stroke-width='3.5'/>
+<circle cx='545' cy='72' r='6.5' fill='#C44949'/>
+<line x1='568' y1='175' x2='568' y2='75' stroke='#C44949' stroke-width='2.5' marker-start='url(#arA)' marker-end='url(#arA)'/>
+<text x='576' y='133.0' font-family='Fira Sans, Helvetica, Arial, sans-serif' font-size='22' text-anchor='start' fill='#C44949' font-weight='bold' font-style='italic'>X</text>
+</svg>

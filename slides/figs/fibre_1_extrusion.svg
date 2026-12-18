@@ -1,0 +1,31 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='600' height='260' viewBox='0 0 600 260'>
+<defs>
+<marker id='ar' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='context-stroke'/></marker>
+<marker id='arT' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#1A1A1A'/></marker>
+<marker id='arA' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='5' markerHeight='5' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#C44949'/></marker>
+<marker id='arG' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#9A9A9A'/></marker>
+</defs>
+<rect x='18' y='48' width='20' height='164' fill='#9A9A9A' rx='3'/>
+<line x1='8' y1='30' x2='82' y2='30' stroke='#1A1A1A' stroke-width='3' marker-end='url(#arT)'/>
+<text x='102' y='37' font-family='Fira Sans, Helvetica, Arial, sans-serif' font-size='22' text-anchor='start' fill='#1A1A1A' font-weight='normal'>pressure</text>
+<rect x='38' y='45' width='125' height='170' rx='12' fill='#EABFBF' stroke='#7B1E3C' stroke-width='3'/>
+<text x='100' y='125' font-family='Fira Sans, Helvetica, Arial, sans-serif' font-size='22' text-anchor='middle' fill='#1A1A1A' font-weight='normal'>molten</text>
+<text x='100' y='151' font-family='Fira Sans, Helvetica, Arial, sans-serif' font-size='22' text-anchor='middle' fill='#1A1A1A' font-weight='normal'>nylon</text>
+<rect x='163' y='38' width='24' height='184' fill='#9A9A9A'/>
+<rect x='163' y='58' width='24' height='8' fill='#EABFBF'/>
+<rect x='163' y='92' width='24' height='8' fill='#EABFBF'/>
+<rect x='163' y='126' width='24' height='8' fill='#EABFBF'/>
+<rect x='163' y='160' width='24' height='8' fill='#EABFBF'/>
+<rect x='163' y='194' width='24' height='8' fill='#EABFBF'/>
+<text x='175' y='248' font-family='Fira Sans, Helvetica, Arial, sans-serif' font-size='22' text-anchor='middle' fill='#1A1A1A' font-weight='normal'>spinneret</text>
+<path d='M187,62 C330,62 440,106.2 590,106.2' fill='none' stroke='#7B1E3C' stroke-width='3.5'/>
+<path d='M187,96 C330,96 440,118.1 590,118.1' fill='none' stroke='#7B1E3C' stroke-width='3.5'/>
+<path d='M187,130 C330,130 440,130.0 590,130.0' fill='none' stroke='#7B1E3C' stroke-width='3.5'/>
+<path d='M187,164 C330,164 440,141.9 590,141.9' fill='none' stroke='#7B1E3C' stroke-width='3.5'/>
+<path d='M187,198 C330,198 440,153.8 590,153.8' fill='none' stroke='#7B1E3C' stroke-width='3.5'/>
+<line x1='300' y1='255' x2='300' y2='212' stroke='#9A9A9A' stroke-width='2.5' stroke-dasharray='6,4' marker-end='url(#arG)'/>
+<line x1='360' y1='255' x2='360' y2='212' stroke='#9A9A9A' stroke-width='2.5' stroke-dasharray='6,4' marker-end='url(#arG)'/>
+<line x1='420' y1='255' x2='420' y2='212' stroke='#9A9A9A' stroke-width='2.5' stroke-dasharray='6,4' marker-end='url(#arG)'/>
+<text x='440' y='248' font-family='Fira Sans, Helvetica, Arial, sans-serif' font-size='22' text-anchor='start' fill='#1A1A1A' font-weight='normal'>cooling air</text>
+<text x='440' y='60' font-family='Fira Sans, Helvetica, Arial, sans-serif' font-size='22' text-anchor='middle' fill='#1A1A1A' font-weight='normal'>filaments</text>
+</svg>

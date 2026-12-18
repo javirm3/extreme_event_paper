@@ -130,3 +130,27 @@
   and substituting,
   \[ L(\theta) = -n - \sum_i\ln(1-\theta X_i) - n\ln\Big[-\frac{1}{n\theta}\sum_i\ln(1-\theta X_i)\Big]. \]
 \end{frame}
+
+\begin{frame}{Backup: erratum in the paper (Section 2.1, p.~187)}
+  \small
+  The score equations printed in Section 2.1 read $(\hat k-1)$ where it should be \alert{$(1-\hat k)$}
+  (they follow from the Appendix derivatives, p.~191):
+  \[ n(1-\hat k) = \sum_{i}\ln\Big(1-\tfrac{\hat kX_i}{\hat\alpha}\Big) + (1-\hat k)\sum_{i}\Big(1-\tfrac{\hat kX_i}{\hat\alpha}\Big)^{-1},
+     \qquad n = (1-\hat k)\sum_{i}\Big(1-\tfrac{\hat kX_i}{\hat\alpha}\Big)^{-1} \]
+  Substituting the second into the first: $\hat k=-\frac1n\sum_i\ln\big(1-\tfrac{\hat kX_i}{\hat\alpha}\big)$, so $1-\hat k = 1+\frac1n\sum_i\ln(\cdot)$ and
+  \[ \Big[1+\tfrac1n\sum_{i}\ln\Big(1-\tfrac{\hat kX_i}{\hat\alpha}\Big)\Big]\Big[\tfrac1n\sum_{i}\Big(1\alert{-}\tfrac{\hat kX_i}{\hat\alpha}\Big)^{-1}\Big]=1
+     \quad\text{(paper prints ``$+$'': also a typo)} \]
+  \vspace{-0.8em}
+  \begin{center}\footnotesize
+    Check with the paper's MLE ($\hat k=.117698$, $\hat\alpha=.283040$):\quad
+    \begin{tabular}{lcc}
+      \toprule
+      & corrected & as printed \\
+      \midrule
+      $n = (\cdot)\sum(1-\hat kX_i/\hat\alpha)^{-1}$ & $15 = 15.000$ & $15 \ne -15.000$ \\
+      bracket product $=1$ & $1.0000$ & $0.8041$ \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \footnotesize Only this intermediate display is wrong: $h(\theta)$, the Appendix and the algorithm are correct.
+\end{frame}
