@@ -6,6 +6,8 @@
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,shapes.geometric}
 \graphicspath{{figs/}}
 
 % ---- PALETA GRANATE ----
@@ -44,7 +46,8 @@
 \newcommand{\Xn}{X_{(n)}}
 \newcommand{\Xone}{X_{(1)}}
 
-\title{Computing Maximum Likelihood Estimates for the Generalized Pareto Distribution}
+\title{Computing Maximum Likelihood Estimates for the Generalized
+Pareto Distribution}
 \subtitle{S.\,D.\ Grimshaw, \emph{Technometrics} 35(2), 1993}
 \author{Javier Rodríguez Martínez \and Guillermo Gómez Tejedor}
 \institute{MSIAM --- Spatial point processes and extreme event analysis}
@@ -56,7 +59,10 @@
 
 % ------------------------------------------------------------
 \input{javi}    % context, difficulty, key idea, theorem, algorithm
-\input{guille}  % algorithm in action, results, simulation, application, limitations
+\input{guille}  % algorithm in action, results, simulation,
+% application, limitations
+\input{steps}   % backup: the algorithm step by step, cases h''(0)>0
+% and h''(0)<0
 % ------------------------------------------------------------
 
 \end{document}

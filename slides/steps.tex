@@ -1,0 +1,220 @@
+% ============================================================
+%  Backup: Grimshaw's algorithm (Section 3) step by step
+%  Case A: h''(0) > 0 (simulated heavy tail)   Case B: h''(0) < 0 (fibre data)
+%  Figures, tables and numbers: make_algorithm_steps.py  ->  figs/steps_*
+% ============================================================
+\input{figs/steps_numbers}
+
+\section*{Backup: the algorithm step by step}
+
+% ------------------------------------------------------------
+\begin{frame}{Step by step: the whole algorithm at a glance}
+  \centering
+  \begin{tikzpicture}[
+      node distance=3mm and 6mm, font=\scriptsize,
+      box/.style={draw=primary, fill=blockbg, rounded corners=2pt, align=flush center, inner sep=3pt, minimum height=7mm},
+      dec/.style={draw=accent, fill=accent!10, diamond, aspect=2.4, align=center, inner sep=1pt},
+      res/.style={draw=primary, fill=primary, text=white, rounded corners=2pt, align=flush center, inner sep=3pt},
+      arr/.style={-latex, draw=text, thick}]
+    \node[box] (s1) {\textbf{1.} $\varepsilon=10^{-6}/\bar X$};
+    \node[box, right=of s1] (s2) {\textbf{2.} $\theta_L=\frac{2(\Xone-\bar X)}{\Xone^2}$, \ $\theta_U=1/\Xn-\varepsilon$};
+    \node[box, right=of s2] (s3) {\textbf{3.} $h''(0)=\frac1n\sum X_i^2-2\bar X^2$};
+    \node[dec, below=4mm of s2] (d) {sign of\\$h''(0)$?};
+    \node[box, below left=4mm and 4mm of d.south, anchor=north east, text width=4.9cm] (a)
+      {\textbf{4. Case A} ($h''(0)>0$): \alert{exactly one} zero per side\\
+       Newton from $\theta_L$ on $(\theta_L,-\varepsilon)$\\
+       Newton from $\theta_U$ on $(\varepsilon,\theta_U)$};
+    \node[box, below right=4mm and 4mm of d.south, anchor=north west, text width=5.6cm] (b)
+      {\textbf{5. Case B} ($h''(0)<0$): \alert{0 or 2} zeros per side\\
+       Newton from the outer end; reaches $\pm\varepsilon$ $\Rightarrow$ no zero\\
+       else zero $\theta^{(1)}$; sign of $h'(\theta^{(1)})$ locates the 2nd\\
+       zero $\Rightarrow$ \textbf{bisection}};
+    \node[box, anchor=north, text width=10.5cm] (s6) at ([yshift=-5mm]d |- b.south)
+      {\textbf{6.} each zero $\theta_i$: $k_i=-\frac1n\sum_j\ln(1-\theta_iX_j)$, \ $\alpha_i=k_i/\theta_i$, \ $L(k_i,\alpha_i)$\\
+       \textbf{7.} keep the local maxima ($h'(\theta_i)>0$) with $k_i\le 1$};
+    \node[res, below=3mm of s6, text width=10.5cm] (s8)
+      {\textbf{8.} best local max if $L>L_b=-n\ln\Xn$, else the boundary $(k,\alpha)=(1,\Xn)$; none $\Rightarrow$ no MLE};
+    \draw[arr] (s1) -- (s2); \draw[arr] (s2) -- (s3);
+    \draw[arr] (s3.south) |- (d.east);
+    \draw[arr] (d.west) -| node[pos=0.3, above]{$>0$} (a.north);
+    \draw[arr] (d.east) -| node[pos=0.3, above]{$<0$} (b.north);
+    \draw[arr] (a.south) -- (a.south |- s6.north);
+    \draw[arr] (b.south) -- (b.south |- s6.north);
+    \draw[arr] (s6) -- (s8);
+  \end{tikzpicture}
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Steps 1--3: where are the zeros, and how many?}
+  \begin{columns}[T]
+    \begin{column}{0.40\textwidth}
+      \small
+      \begin{itemize}
+        \item All zeros of $h$ lie in $(\theta_L,0)\cup(0,1/\Xn)$, and $h<0$ at both outer ends.
+        \item $h(0)=h'(0)=0$, so near $0$:
+              \[ h(\theta)\approx \tfrac{h''(0)}{2}\,\theta^2 . \]
+        \item $h''(0)>0$: $h$ goes from $<0$ (end) to $>0$ (near 0) $\Rightarrow$ \alert{odd} number of crossings.
+        \item $h''(0)<0$: $<0$ at both ends of each side $\Rightarrow$ \alert{even}: 0 or 2.
+        \item $\pm\varepsilon$ keeps us away from the trivial zero $\theta=0$.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.58\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{steps_parity}\\[0.3em]
+      \footnotesize Sketch of $h(\theta)$. Dots: the zeros the algorithm has to find.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Case A, $h''(0)>0$: one zero on each side}
+  \small Simulated heavy tail, $n=10$, $k=-0.25$: \ $\theta_L=\sAthL$, \ $\theta_U=\sAthU$, \
+  $h''(0)=\sAtwo>0$.
+  \begin{center}
+    \only<1>{\includegraphics[width=0.93\textwidth]{steps_A_0}}%
+    \only<2>{\includegraphics[width=0.93\textwidth]{steps_A_1}}%
+    \only<3>{\includegraphics[width=0.93\textwidth]{steps_A_2}}%
+  \end{center}
+  \vspace{-1em}
+  \footnotesize
+  \only<1>{Theorem: exactly one crossing on each side. Axes in log-distance so that $\theta$ grows to the right and both ends are visible.}%
+  \only<2>{\textbf{Step 4, left:} Newton from $\theta_L$. There $h$ is flat ($h'\approx0$): the Newton step would jump past $-\varepsilon$,
+           so it is \textcolor{orange!80!black}{cut} to the midpoint towards the border ($\theta$ halves). Once close, true Newton steps:
+           $\theta_1=\sAthone$ in \sAnleft{} iterations.}%
+  \only<3>{\textbf{Step 4, right:} Newton from $\theta_U$, next to the pole $1/\Xn$: each step doubles the distance to the pole,
+           then quadratic convergence to $\theta_2=\sAthtwo$ (\sAnright{} iterations). No bisection is needed in case A.}
+\end{frame}
+
+\begin{frame}{Case A: the iterations in numbers}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \centering\small\textbf{Left side, start at $\theta_L$}\\[0.3em]
+      \scriptsize\input{figs/steps_tab_A_left}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \centering\small\textbf{Right side, start at $\theta_U$}\\[0.3em]
+      \scriptsize\input{figs/steps_tab_A_right}
+    \end{column}
+  \end{columns}
+  \medskip
+  \small
+  \textcolor{orange!80!black}{cut}: Newton would leave the interval, take the midpoint between $\theta_m$ and the border instead.
+  Stop when $|\theta_{m+1}-\theta_m|$ is negligible.
+\end{frame}
+
+\begin{frame}{Case A, steps 6--8: which zero is the MLE?}
+  \begin{columns}[T]
+    \begin{column}{0.58\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{steps_A_profile}
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      \small
+      \begin{tabular}{lcc}
+        \toprule
+        & $\theta_1=\sAthone$ & $\theta_2=\sAthtwo$ \\
+        \midrule
+        $h'$ & $>0$ & $<0$ \\
+        type & local max & local min \\
+        $k$ & $\sAkone$ & $\sAktwo$ \\
+        \bottomrule
+      \end{tabular}
+      \medskip
+
+      $L(\theta_1)=\sALone > L_b=\sALb$\\[0.3em]
+      $\Rightarrow$ \alert{MLE: $\hat k=\sAkone$, $\hat\alpha=\sAaone$} \\
+      (heavy tail, $\hat k<0$, as simulated).
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Case B, $h''(0)<0$: 0 or 2 zeros on each side (fibre data)}
+  \small Fibres, $n=15$: \ $\theta_L=\sBthL$, \ $\theta_U=\sBthU$, \ $h''(0)=\sBtwo<0$.
+  \begin{center}
+    \only<1>{\includegraphics[width=0.93\textwidth]{steps_B_0}}%
+    \only<2>{\includegraphics[width=0.93\textwidth]{steps_B_1}}%
+    \only<3>{\includegraphics[width=0.93\textwidth]{steps_B_2}}%
+  \end{center}
+  \vspace{-1em}
+  \footnotesize
+  \only<1>{Now we do not know in advance whether each side has 0 or 2 zeros.}%
+  \only<2>{\textbf{Step 5A:} Newton from $\theta_L$ (cut steps, then Newton) never crosses $0$: it slides to $-\varepsilon$
+           after \sBnleft{} iterations $\Rightarrow$ \alert{no zero for $\theta<0$}, no second search on this side.}%
+  \only<3>{\textbf{Steps 5E--F:} Newton from $\theta_U$ finds $\theta_3=\sBththree$ in \sBnright{} iterations.
+           $h'(\theta_3)<0$: left of $\theta_3$ we have $h>0$, and $h<0$ near $\varepsilon$ $\Rightarrow$
+           the \alert{second zero is in $(\varepsilon,\theta_3)$} (step 5H).}
+\end{frame}
+
+\begin{frame}{Case B: the Newton iterations in numbers}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \centering\small\textbf{Left side, start at $\theta_L$} (no zero)\\[0.3em]
+      \scriptsize\input{figs/steps_tab_B_left}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \centering\small\textbf{Right side, start at $\theta_U$}\\[0.3em]
+      \scriptsize\input{figs/steps_tab_B_right}
+    \end{column}
+  \end{columns}
+  \medskip
+  \small
+  Left: every step is cut and $\theta_m\to-\varepsilon$ with $h\approx0^-$: the iterate is stuck at the border, which is
+  how the algorithm \emph{detects} that there is no zero.
+\end{frame}
+
+\begin{frame}{Case B, step 5H: bisection for the second zero}
+  \centering
+  \includegraphics[width=0.93\textwidth]{steps_B_bisect}
+  \begin{itemize}\small
+    \item On $(\varepsilon,\theta_3)$ the signs at the ends differ: $h(\varepsilon)<0$, $h(\theta_3^-)>0$.
+    \item Evaluate $h$ at the midpoint; keep the half where the sign still changes. Width halves each time:
+          \sBnbis{} steps to reach width $\varepsilon=\sBeps$.
+    \item Why not Newton here? Between two zeros it can be attracted to $\theta_3$ again; bisection cannot miss.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Case B, steps 6--8: which zero is the MLE?}
+  \begin{columns}[T]
+    \begin{column}{0.58\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{steps_B_profile}
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      \small
+      \begin{tabular}{lcc}
+        \toprule
+        & $\theta_3$ & $\theta_4=\sBthfour$ \\
+        \midrule
+        $h'$ & $<0$ & $>0$ \\
+        type & local min & local max \\
+        $k$ & $\sBkthree$ & $\sBkfour$ \\
+        \bottomrule
+      \end{tabular}
+      \medskip
+
+      $L(\theta_4)=\sBLfour > L_b=\sBLb$\\[0.3em]
+      $\Rightarrow$ \alert{MLE: $\hat k=\sBkfour$, $\hat\alpha=\sBafour$}, the values of the paper.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Step by step: the two cases side by side}
+  \small
+  \begin{tabular}{p{0.2\textwidth}p{0.36\textwidth}p{0.36\textwidth}}
+    \toprule
+    & \textbf{Case A: $h''(0)>0$} & \textbf{Case B: $h''(0)<0$} \\
+    \midrule
+    zeros per side & exactly 1 & 0 or 2 \\
+    side $\theta<0$ & Newton from $\theta_L$ $\to$ $\theta_1$ & Newton from $\theta_L$ $\to$ reaches $-\varepsilon$: none \\
+    side $\theta>0$ & Newton from $\theta_U$ $\to$ $\theta_2$ & Newton from $\theta_U$ $\to$ $\theta_3$, then sign of $h'(\theta_3)$ + \textbf{bisection} $\to$ $\theta_4$ \\
+    bisection & never & only after a first zero \\
+    MLE & $\theta_1$ (local max, $k<0$) & $\theta_4$ (local max, $0<k\le1$) \\
+    \bottomrule
+  \end{tabular}
+  \medskip
+
+  In both cases: every search starts at a \alert{known end} and stays in a \alert{known interval}; the theorem tells us how many
+  zeros to expect, and $h'$ at a zero tells max from min.
+\end{frame}

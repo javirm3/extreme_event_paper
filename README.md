@@ -13,6 +13,7 @@ Technometrics 35(2), 185–191.
 | `grimshaw_gpd_mle.py` | Notebook marimo: repaso de la GPD, verosimilitud perfil, algoritmo de la Sección 3, ICs asintóticos, estudio de simulación, aplicación al río Nidd y **exportación de las figuras de las diapositivas** (sección 10). |
 | `slides/main.tex` | Diapositivas Beamer (metropolis, paleta granate). Incluye `javi.tex` y `guille.tex`. |
 | `slides/javi.tex`, `slides/guille.tex` | La parte de cada uno: cada uno edita su archivo. |
+| `slides/steps.tex`, `slides/make_algorithm_steps.py` | Backup «algorithm step by step» (casos $h''(0)>0$ y $h''(0)<0$); el script genera `figs/steps_*` (`python3 make_algorithm_steps.py`). |
 | `slides/figs/` | Figuras en PDF generadas por el notebook. **No editar a mano.** |
 | `slides/main.pdf` | Diapositivas compiladas (lo que se sube a Moodle). |
 | `TRABAJO.md` | Descripción del encargo, resumen del paper, lo que hemos hecho, resultados y tareas pendientes. |
